@@ -13,3 +13,8 @@ export async function getStories() {
 
 export const fmtDate = (d) =>
   new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+
+// Standfirsts may mark words as bold with **double asterisks**.
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+export const dekHtml = (s = '') => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+export const dekText = (s = '') => s.replace(/\*\*(.+?)\*\*/g, '$1');
