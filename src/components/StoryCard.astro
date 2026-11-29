@@ -9,7 +9,8 @@ import { fmtDate, dekHtml } from '../lib/posts.js';
 
 const { post, variant = 'card', showSection = true } = Astro.props;
 const covers = import.meta.glob('../assets/*.{png,jpg,jpeg,webp}', { eager: true });
-const cover = post.data.cover ? covers[`../assets/${post.data.cover}`]?.default : null;
+const coverFile = post.data.card ?? post.data.cover;
+const cover = coverFile ? covers[`../assets/${coverFile}`]?.default : null;
 const href = `${import.meta.env.BASE_URL}${post.slug}/`;
 const section = sectionBySlug[post.data.section];
 const kicker = post.data.channel ? `${section.short} · ${post.data.channel}` : section.short;

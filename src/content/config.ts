@@ -9,6 +9,7 @@ const blog = defineCollection({
     seoTitle: z.string().optional(),
     date: z.string(), 
     cover: z.string().optional(),
+    card: z.string().optional(),
     ogImage: z.string().optional(),
     draft: z.boolean().default(false),
     section: z.enum(['investigations', 'long-read']).default('long-read'),
