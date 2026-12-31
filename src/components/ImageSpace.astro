@@ -1,0 +1,37 @@
+---
+/**
+ * ImageSpace: keeps room for pictures that are still to come.
+ * Shows a blank box in the picture's proportions until the file exists in
+ * src/assets, then shows the picture. Set hidden={true} to remove the box.
+ */
+import { Image } from 'astro:assets';
+const { items = [], caption, source, max = '100%', hidden = false } = Astro.props;
+const files = import.meta.glob('../assets/*.{jpg,jpeg,png,webp}', { eager: true });
+const list = items.map((i) => ({ ...i, img: files[`../assets/${i.file}`]?.default }));
+const show = !hidden || list.every((i) => i.img);
+---
+{show && (
+  <figure class="ims" style={`max-width:${max}`}>
+    <div class={`ims__row ${list.length > 1 ? 'ims__row--pair' : ''}`}>
+      {list.map((i) => (
+        <div>
+          {i.img
+            ? <Image src={i.img} alt={i.alt} widths={[400, 800, 1200]} sizes="(max-width: 700px) 100vw, 700px" quality={90} />
+            : <div class="ims__box" style={`aspect-ratio:${i.ratio}`} role="img" aria-label={`Picture to come: ${i.label}`}><span>{i.label}</span></div>}
+          {list.length > 1 && <p class="ims__tag">{i.tag}</p>}
+        </div>
+      ))}
+    </div>
+    {(caption || source) && <figcaption>{caption}{source && <span class="ims__src"> Source: {source}</span>}</figcaption>}
+  </figure>
+)}
+<style>
+  .ims { margin: 3rem auto; }
+  .ims__row { display: grid; gap: 1.25rem; }
+  .ims__row--pair { grid-template-columns: 1fr 1fr; align-items: start; }
+  .ims :global(img) { display: block; width: 100%; height: auto; }
+  .ims__box { display: grid; place-items: center; padding: 1rem; text-align: center; background: #e9e1cf; border: 1px dashed #a89a78; color: #6b6048; font-size: 0.85rem; line-height: 1.4; }
+  .ims__tag { margin: 0.5rem 0 0; font-size: 0.85rem; color: #6b6048; }
+  .ims figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: #5d5645; }
+  @media (max-width: 700px) { .ims__row--pair { grid-template-columns: 1fr; } }
+</style>
